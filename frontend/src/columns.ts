@@ -87,6 +87,7 @@ export const COLUMNS: Col[] = [
   { key: "drawings_required", label: "Drawings?", type: "bool", group: "team", editable: true },
   { key: "drawings_desc", label: "Drawings Desc", type: "text", group: "team", editable: true },
   { key: "drawings_done", label: "Drawing concluded", type: "bool", group: "team", editable: true },
+  { key: "qc", label: "QC", type: "bool", group: "team", editable: true },
   { key: "tracking", label: "Tracking", type: "text", group: "team", editable: true },
   { key: "notes", label: "Notes", type: "text", group: "team", editable: true, ellipsis: true },
 ];
@@ -121,6 +122,7 @@ export const DETAIL_GROUPS: { title: string; keys: (keyof Part)[] }[] = [
     ],
   },
   { title: "Drawings", keys: ["drawings_required", "drawings_desc", "drawings_done"] },
+  { title: "Quality", keys: ["qc"] },
   { title: "Notes", keys: ["notes"] },
 ];
 

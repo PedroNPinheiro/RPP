@@ -42,6 +42,7 @@ export interface Part {
   drawings_required: boolean | null;
   drawings_desc: string | null;
   drawings_done: boolean | null;
+  qc: boolean | null;
   dest_type: string | null;
   real_ship_date: string | null;
   shipping_method: string | null;

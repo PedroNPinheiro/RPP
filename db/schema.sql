@@ -50,6 +50,7 @@ CREATE TABLE IF NOT EXISTS parts (
     drawings_required   BOOLEAN,             -- Drawings Required?
     drawings_desc       TEXT,                -- Drawings Desc
     drawings_done       BOOLEAN,             -- Drawing concluded (engineering)
+    qc                  BOOLEAN,             -- QC (quality control check)
     dest_type           TEXT,                -- DEST TYPE (CSS-Stock / CSR-Replacement)
     real_ship_date      DATE,                -- Real Ship Date
     shipping_method     TEXT,                -- Shipping Method

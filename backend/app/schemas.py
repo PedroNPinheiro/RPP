@@ -47,6 +47,7 @@ class Part(BaseModel):
     drawings_required: Optional[bool] = None
     drawings_desc: Optional[str] = None
     drawings_done: Optional[bool] = None
+    qc: Optional[bool] = None
     dest_type: Optional[str] = None
     real_ship_date: Optional[date] = None
     shipping_method: Optional[str] = None
@@ -89,6 +90,7 @@ class PartUpdate(BaseModel):
     drawings_required: Optional[bool] = None
     drawings_desc: Optional[str] = None
     drawings_done: Optional[bool] = None
+    qc: Optional[bool] = None
     dest_type: Optional[str] = None
     real_ship_date: Optional[date] = None
     shipping_method: Optional[str] = None
