@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useApp } from "../AppCtx";
 import { AREA_OPTIONS, CATEGORY_OPTIONS, COLUMNS } from "../columns";
 import type { Part } from "../types";
@@ -59,9 +59,9 @@ export function Dashboard({ parts, loading, onPatch, onBulkPatch }: Props) {
   const applyBulk = async () => {
     setBulkBusy(true);
     try {
+      // keep the selection (and the chosen value) so several fields can be
+      // set on the same lines in a row; ✕ clears it
       await onBulkPatch([...checked], { [bulkField]: bulkValue || null } as Partial<Part>);
-      setChecked(new Set());
-      setBulkValue("");
     } catch {
       /* error surfaced by App; keep selection so the user can retry */
     } finally {
@@ -94,6 +94,17 @@ export function Dashboard({ parts, loading, onPatch, onBulkPatch }: Props) {
     }
     return rows;
   }, [parts, view, search, category, area, drawingsOnly]);
+
+  // never keep hidden lines selected (e.g. a bulk status change to Completed
+  // drops them out of the Open view): the count and Apply only cover what's shown
+  useEffect(() => {
+    setChecked((prev) => {
+      if (prev.size === 0) return prev;
+      const shown = new Set(visible.map((p) => p.id));
+      const next = new Set([...prev].filter((id) => shown.has(id)));
+      return next.size === prev.size ? prev : next;
+    });
+  }, [visible]);
 
   const counts = useMemo(
     () => ({
